@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 WORDING = {
     # key: (affiliate on, affiliate off)
-    'header': ('Reader-supported through affiliate links.', 'Research first. No invented scores.'),
+    'header': ('Some links on this page are affiliate links. We may earn a commission if you buy.', ''),
     'footer': ('As an Amazon Associate I earn from qualifying purchases.', 'We don’t currently earn commission from retailer links.'),
     'home': ('Some links earn us a small commission at no extra cost to you. It never decides what makes the shortlist.',
              'We don’t currently earn commission from retailer links. If that changes, we’ll say so here.'),

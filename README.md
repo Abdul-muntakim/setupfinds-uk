@@ -5,8 +5,7 @@ Static HTML website deployed to GitHub Pages from `main`.
 ## Editing
 
 - Shared styles live in `styles.css`; all pages load this one stylesheet.
-- Product images are explicit `<img>` elements in each card and product page. Match assets to product URLs, never card order. Category illustrations carry a visible caption and must not be presented as exact product photos.
-- The existing `assets/exact/g502.webp` image is reused for the G502 card and product guide. Other catalogue images remain labelled category illustrations until verified product photographs are available.
+- Product pictures are our own illustrations in `assets/drawings`, rendered from the 3D models in `src/models.js`. Captions must keep saying they are illustrations. Real product cut-outs live in `assets/exact`.
 - Amazon links are plain `https://www.amazon.co.uk/s?k=...` addresses for the exact product named. Never use `link.amazon` or `amzn.to` short links.
 - When Amazon issues a tracking ID, run `python3 scripts/set_affiliate.py yourtag-21`. It tags every link and switches the disclosures. Use `--off` if the account closes.
 
@@ -22,15 +21,13 @@ Run `python3 -m http.server 8000`, then open `http://localhost:8000`. Use an HTT
 
 Push to `main`. The workflow rebuilds search, copies public website files to `_site`, and publishes that directory to GitHub Pages. Development scripts and repository metadata are not published.
 
-## Visual effects
+## Homepage desk planner
 
-The existing Motion mini API powers brief optional entrance transitions. CSS provides subtle hover and press feedback. Content is visible without JavaScript, and reduced-motion preferences cancel animation. The bright hero and oak setup images are standalone WebP assets; all text, navigation, search and buttons are real HTML. New image provenance is documented in `docs/asset-sources.md`.
-
-Edit `src/effects.js`, then run `npm ci` and `npm run build` to regenerate `effects.js`. GitHub Actions also builds this bundle before deployment. The runtime needs no CDN, API key, React, 3D model or WebGL. Keep `THIRD_PARTY_NOTICES.md` when distributing the bundle.
+`src/planner.js` is the "Will it fit your desk?" planner. Sizes are real centimetres, set in `src/models.js`. The readings and advice work without WebGL, and `assets/planner.webp` shows first. Edit the source, then run `npm ci` and `npm run build` to rebuild `planner.js`. GitHub Actions also builds it. `src/illustrations.js` holds the camera and colours for each product picture.
 
 ## Design and validation
 
-The shared responsive system is documented in `DESIGN.md`. The homepage setup selector supports arrow keys, Home and End. The all-gear catalogue supports local filtering; the original category links work without JavaScript. Motion respects reduced-motion settings and never hides the underlying content.
+See `DESIGN.md`.
 
 After editing, run:
 

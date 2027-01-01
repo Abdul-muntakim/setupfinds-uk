@@ -5,11 +5,9 @@
   "scripts": {
     "build": "node scripts/build_effects.mjs"
   },
-  "dependencies": {
-    "motion": "14.7.1",
-    "vanilla-tilt": "1.8.1"
-  },
+  "dependencies": {},
   "devDependencies": {
-    "esbuild": "0.25.12"
+    "esbuild": "0.25.12",
+    "three": "0.188.0"
   }
 }
