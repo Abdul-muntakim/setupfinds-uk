@@ -6,6 +6,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
+TAG = json.loads((ROOT / 'affiliate.json').read_text())['tag']
 
 
 class Page(HTMLParser):
@@ -42,9 +43,15 @@ class Page(HTMLParser):
         for key in ('href', 'src'):
             if key in attrs:
                 self.links.append(attrs[key])
-        if tag == 'a' and urlsplit(attrs.get('href', '')).hostname in ('link.amazon', 'amzn.to'):
-            if not {'sponsored', 'nofollow', 'noopener'}.issubset(set(attrs.get('rel', '').split())):
-                self.errors.append('Affiliate link lacks required relationship attributes')
+        host = urlsplit(attrs.get('href', '')).hostname
+        if tag == 'a' and host in ('link.amazon', 'amzn.to'):
+            self.errors.append('Old short affiliate link; use a www.amazon.co.uk address')
+        if tag == 'a' and host == 'www.amazon.co.uk':
+            required = {'nofollow', 'noopener'} | ({'sponsored'} if TAG else set())
+            if not required.issubset(set(attrs.get('rel', '').split())):
+                self.errors.append('Amazon link lacks required relationship attributes')
+            if (f'tag={TAG}' in attrs['href']) != bool(TAG) or ('tag=' in attrs['href'] and not TAG):
+                self.errors.append('Amazon tag does not match affiliate.json')
             if attrs.get('target') != '_blank':
                 self.errors.append('Affiliate link should open in a new tab')
 

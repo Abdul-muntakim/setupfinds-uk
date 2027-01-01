@@ -7,7 +7,8 @@ Static HTML website deployed to GitHub Pages from `main`.
 - Shared styles live in `styles.css`; all pages load this one stylesheet.
 - Product images are explicit `<img>` elements in each card and product page. Match assets to product URLs, never card order. Category illustrations carry a visible caption and must not be presented as exact product photos.
 - The existing `assets/exact/g502.webp` image is reused for the G502 card and product guide. Other catalogue images remain labelled category illustrations until verified product photographs are available.
-- Keep affiliate links on the intended product variant when updating content or imagery.
+- Amazon links are plain `https://www.amazon.co.uk/s?k=...` addresses for the exact product named. Never use `link.amazon` or `amzn.to` short links.
+- When Amazon issues a tracking ID, run `python3 scripts/set_affiliate.py yourtag-21`. It tags every link and switches the disclosures. Use `--off` if the account closes.
 
 ## Search
 

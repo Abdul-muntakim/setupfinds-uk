@@ -321,3 +321,7 @@ tbody tr:hover td,tbody tr:hover th{background:#f8fbff}
 @media(max-width:1000px){.studio-cube{display:none}}
 @media(prefers-reduced-motion:reduce){.cube{animation:none;transform:rotateX(-22deg) rotateY(35deg)}}
 @media(max-width:540px){.hero-eyebrow{font-size:12.5px;white-space:nowrap;padding:6px 12px 6px 9px;margin-bottom:18px}}
+
+/* Keep the arrow beside "Read guide" */
+.guide-grid a > b::after { content: " →"; }
+.guide-grid a > b + .inline-arrow { display: none; }
