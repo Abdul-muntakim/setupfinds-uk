@@ -85,7 +85,7 @@ def main():
             page.errors.append('Missing or unexpected canonical URL')
         if len(page.description) != 1 or not page.description[0]:
             page.errors.append('Missing page description')
-        if not page.structured:
+        if not page.structured and 'http-equiv="refresh"' not in path.read_text():
             page.errors.append('Missing valid structured metadata')
         errors.extend(f'{path.name}: {e}' for e in page.errors)
     for name, page in pages.items():

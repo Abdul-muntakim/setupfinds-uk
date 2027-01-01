@@ -5,7 +5,7 @@ Static HTML website deployed to GitHub Pages from `main`.
 ## Editing
 
 - Shared styles live in `styles.css`; all pages load this one stylesheet.
-- Product pictures are our own illustrations in `assets/drawings`, rendered from the 3D models in `src/models.js`. Captions must keep saying they are illustrations.
+- Every product has a real, credited photo. See `docs/asset-sources.md`.
 - Amazon links are plain `https://www.amazon.co.uk/s?k=...` addresses for the exact product named. Never use `link.amazon` or `amzn.to` short links.
 - When Amazon issues a tracking ID, run `python3 scripts/set_affiliate.py yourtag-21`. It tags every link and switches the disclosures. Use `--off` if the account closes.
 
@@ -23,7 +23,7 @@ Push to `main`. The workflow rebuilds search, copies public website files to `_s
 
 ## Homepage 3D
 
-`src/home.js` bundles the headline gear (`src/hero.js`) and the desk planner into `home.js`.
+`src/home.js` bundles the desk planner into `home.js`.
 
 `src/planner.js` is the "Will it fit your desk?" planner. Sizes are real centimetres, set in `src/models.js`. The readings and advice work without WebGL, and `assets/planner.webp` shows first. Edit the source, then run `npm ci` and `npm run build` to rebuild `home.js`. GitHub Actions also builds it. `src/illustrations.js` holds the camera and colours for each product picture.
 

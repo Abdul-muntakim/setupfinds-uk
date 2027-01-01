@@ -15,6 +15,9 @@ P = json.loads((ROOT / 'products.json').read_text())
 BY = '<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>'
 CREDIT = {  # short label, full credit
     'steelseries': ('Photo: SteelSeries', 'Photo: SteelSeries.'),
+    'corsair': ('Photo: Corsair', 'Photo: Corsair.'),
+    'elgato': ('Photo: Elgato', 'Photo: Elgato.'),
+    'dualsense': ('Photo: Alex Cochrane, CC BY-SA', f'Photo: <a href="https://commons.wikimedia.org/wiki/File:Playstation_DualSense_Controller.png">Alex Cochrane</a>, {BY}, background removed.'),
     'g305': ('Photo: Julien Sinan, CC BY-SA', f'Photo: <a href="https://commons.wikimedia.org/wiki/File:Une_souris_Logitech_G305..jpg">Julien Sinan</a>, {BY}, background removed.'),
     'g515': ('Photo: TaurusEmerald, CC BY-SA', f'Photo: <a href="https://commons.wikimedia.org/wiki/File:Logitech_G515_Lightspeed_TKL_Wireless_Keyboard.jpg">TaurusEmerald</a>, {BY}, background removed.'),
 }

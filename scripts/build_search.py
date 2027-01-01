@@ -40,6 +40,8 @@ def build():
     for path in sorted(ROOT.glob('*.html')):
         if path.name in ('search.html', 'privacy.html', 'affiliate-disclosure.html'):
             continue
+        if 'http-equiv="refresh"' in path.read_text():
+            continue  # moved page
         page = Page()
         page.feed(path.read_text())
         title = ' '.join(' '.join(page.title).split())
