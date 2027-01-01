@@ -171,3 +171,9 @@ details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px 
 .product-page .editorial-facts{justify-content:space-between}.review-summary h3{margin-top:14px}
 }
 @media(min-width:1100px){.section>.products:not(.is-large),.article>.products,.gear-grid[data-show]{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Buying help on category pages, and the extra sections on product pages */
+.category-help{max-width:900px}.category-help h2{margin:52px 0 14px}.category-help h2:first-child{margin-top:0}.category-help p{max-width:68ch;margin:0 0 14px}
+.article .products{margin-bottom:20px}.article-content ol{padding-left:1.3em}.article-content ol li{margin-bottom:10px}
+.product-page .more-help .editorial-checks,.alternatives .editorial-checks{margin-top:4px}
+.article .toc{margin:26px 0 0}.article .toc b{display:block;margin-bottom:8px}
