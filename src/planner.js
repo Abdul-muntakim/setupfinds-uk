@@ -49,7 +49,7 @@ function start() {
     input.checked = true; update(); input.focus({ preventScroll: true });
   });
   update();
-  const boot = () => { try { view = createView(); } catch (error) { console.warn('3D view unavailable, showing the picture instead.', error.message); } };
+  const boot = () => { try { view = createView(); } catch (error) { stage.classList.remove('is-waiting'); console.warn('3D view unavailable, showing the picture instead.', error.message); } };
   const ready = document.fonts?.load ? document.fonts.load('800 20px Archivo').catch(() => {}) : Promise.resolve();
   ready.then(() => ('requestIdleCallback' in window ? requestIdleCallback(boot, { timeout: 900 }) : setTimeout(boot, 200)));
 
@@ -126,7 +126,7 @@ function start() {
     const end = () => { from = null; stage.classList.remove('is-turning'); };
     stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
     root.querySelectorAll('[data-turn]').forEach(b => b.addEventListener('click', () => { yawTo = Math.max(-1.05, Math.min(1.05, yawTo + b.dataset.turn * 0.35)); wake(); }));
-    el.addEventListener('webglcontextlost', e => { e.preventDefault(); stage.classList.remove('is-live'); });
+    el.addEventListener('webglcontextlost', e => { e.preventDefault(); stage.classList.remove('is-live', 'is-waiting'); });
     sync(); new ResizeObserver(resize).observe(stage); resize(); document.addEventListener('visibilitychange', wake);
     stage.append(el); requestAnimationFrame(() => stage.classList.add('is-live'));
     return { sync };
