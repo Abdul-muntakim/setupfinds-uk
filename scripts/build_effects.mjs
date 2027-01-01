@@ -1,8 +1,8 @@
 import { build } from 'esbuild';
 
 await build({
-  entryPoints: ['src/planner.js'],
-  outfile: 'planner.js',
+  entryPoints: ['src/home.js'],
+  outfile: 'home.js',
   bundle: true,
   minify: true,
   format: 'iife',

@@ -1,6 +1,6 @@
 # Third-party notices
 
-- **three.js** 0.188.0, MIT License, Copyright 2010-2026 three.js authors. Bundled in `planner.js`.
+- **three.js** 0.188.0, MIT License, Copyright 2010-2026 three.js authors. Bundled in `home.js`.
 - **Archivo**, SIL Open Font License 1.1. Licence text: `assets/fonts/Archivo-OFL.txt`.
 
 ## three.js licence

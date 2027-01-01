@@ -5,7 +5,7 @@ Static HTML website deployed to GitHub Pages from `main`.
 ## Editing
 
 - Shared styles live in `styles.css`; all pages load this one stylesheet.
-- Product pictures are our own illustrations in `assets/drawings`, rendered from the 3D models in `src/models.js`. Captions must keep saying they are illustrations. Real product cut-outs live in `assets/exact`.
+- Product pictures are our own illustrations in `assets/drawings`, rendered from the 3D models in `src/models.js`. Captions must keep saying they are illustrations.
 - Amazon links are plain `https://www.amazon.co.uk/s?k=...` addresses for the exact product named. Never use `link.amazon` or `amzn.to` short links.
 - When Amazon issues a tracking ID, run `python3 scripts/set_affiliate.py yourtag-21`. It tags every link and switches the disclosures. Use `--off` if the account closes.
 
@@ -21,9 +21,11 @@ Run `python3 -m http.server 8000`, then open `http://localhost:8000`. Use an HTT
 
 Push to `main`. The workflow rebuilds search, copies public website files to `_site`, and publishes that directory to GitHub Pages. Development scripts and repository metadata are not published.
 
-## Homepage desk planner
+## Homepage 3D
 
-`src/planner.js` is the "Will it fit your desk?" planner. Sizes are real centimetres, set in `src/models.js`. The readings and advice work without WebGL, and `assets/planner.webp` shows first. Edit the source, then run `npm ci` and `npm run build` to rebuild `planner.js`. GitHub Actions also builds it. `src/illustrations.js` holds the camera and colours for each product picture.
+`src/home.js` bundles the headline gear (`src/hero.js`) and the desk planner into `home.js`.
+
+`src/planner.js` is the "Will it fit your desk?" planner. Sizes are real centimetres, set in `src/models.js`. The readings and advice work without WebGL, and `assets/planner.webp` shows first. Edit the source, then run `npm ci` and `npm run build` to rebuild `home.js`. GitHub Actions also builds it. `src/illustrations.js` holds the camera and colours for each product picture.
 
 ## Design and validation
 

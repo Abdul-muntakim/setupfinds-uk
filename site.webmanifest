@@ -4,8 +4,8 @@
   "description": "Independent UK gaming gear buying guides.",
   "start_url": "/setupfinds-uk/",
   "display": "standalone",
-  "background_color": "#07111f",
-  "theme_color": "#07111f",
+  "background_color": "#0d0d0f",
+  "theme_color": "#0d0d0f",
   "icons": [
     {
       "src": "favicon.svg",

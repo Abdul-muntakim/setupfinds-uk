@@ -62,15 +62,16 @@ function start() {
     const sun = new DirectionalLight('#fff4e2', 2.5); sun.position.set(-110, 210, 130); sun.castShadow = true;
     const small = innerWidth < 760; sun.shadow.mapSize.setScalar(small ? 1024 : 2048); sun.shadow.radius = 4; sun.shadow.normalBias = 0.25;
     Object.assign(sun.shadow.camera, { left: -170, right: 170, top: 150, bottom: -150, near: 10, far: 600 }); scene.add(sun);
-    const floor = new Mesh(new PlaneGeometry(1600, 1600), new ShadowMaterial({ color: new Color('#5a3c00'), opacity: 0.34 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -72.6; floor.receiveShadow = true; scene.add(floor);
+    for (const [x, y, z, k] of [[170, 90, -160, 2.6], [-170, 110, -150, 1.8]]) { const rim = new DirectionalLight('#ffe9dc', k); rim.position.set(x, y, z); scene.add(rim); }
+    const floor = new Mesh(new PlaneGeometry(1600, 1600), new ShadowMaterial({ color: new Color('#000000'), opacity: 0.55 })); floor.rotation.x = -Math.PI / 2; floor.position.y = -72.6; floor.receiveShadow = true; scene.add(floor);
 
     const world = new Group(); scene.add(world);
     const slots = {}, built = {};
     for (const name of ['desk', 'tape', 'screen', 'arm', 'keys', 'mouse', 'headset']) world.add(slots[name] = new Group());
-    slots.mouse.add(mouse('light', C.white, C.ink)); slots.headset.add(headset(C.white, '#2a313c', C.red, { mic: false }));
+    slots.mouse.add(mouse('light', '#303036', C.tape)); slots.headset.add(headset(C.white, '#303036', C.red, { mic: false }));
     slots.headset.children[0].rotation.set(-1.42, 0, 0.3);
     const fill = (slot, key, make) => { if (built[slot] === key) return false; built[slot] = key; slots[slot].children.slice().forEach(child => { child.traverse(o => o.geometry?.dispose()); slots[slot].remove(child); }); const made = make(); if (made) slots[slot].add(made); return true; };
-    const zone = new Mesh(new PlaneGeometry(1, 1), new MeshStandardMaterial({ color: C.tape, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2 })); zone.rotation.x = -Math.PI / 2; zone.receiveShadow = true; world.add(zone);
+    const zone = new Mesh(new PlaneGeometry(1, 1), new MeshStandardMaterial({ color: C.white, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2 })); zone.rotation.x = -Math.PI / 2; zone.receiveShadow = true; world.add(zone);
     const zoneTo = { x: 0, w: 1, z: 0, d: 1 };
     const target = {}, drop = {}; let first = true, running = false, last = 0, yaw = -0.5, yawTo = -0.5, fit = 0;
 
@@ -78,7 +79,7 @@ function start() {
     function sync() {
       const { width: w, depth: d } = state;
       fill('desk', `${w}|${d}`, () => desk(w, d)); fill('tape', w, () => tape(w));
-      if (fill('keys', state.keyboard, () => keyboard(state.keyboard, { body: '#232a35', accent: C.red })) && !first) drop.keys = 5;
+      if (fill('keys', state.keyboard, () => keyboard(state.keyboard, { body: '#2a2a2f', accent: C.red })) && !first) drop.keys = 5;
       if (fill('screen', `${state.screen}|${state.mount}`, () => monitor(state.screen, state.mount)) && !first) drop.screen = 7;
       const sy = (state.mount === 'arm' ? 13 : 11) + { 24: 16.2, 27: 18.2, 32: 21.2 }[state.screen];
       fill('arm', `${state.mount}|${state.screen}`, () => (state.mount === 'arm' ? arm(sy, Math.min(22, w / 2 - 8)) : null));
@@ -87,7 +88,7 @@ function start() {
       goal('screen', 0, 0, back + (state.mount === 'arm' ? 11.5 : 16)); goal('arm', 0, 0, back + 4);
       const kz = d / 2 - 11.5; goal('keys', keyboardRight(state.keyboard) - keyboardWidth(state.keyboard) / 2, 0, kz);
       const gap = room(); goal('mouse', keyboardRight(state.keyboard) + 2 + Math.max(5, Math.min(gap / 2, 22)), 0, kz + 1, -0.06);
-      const zw = Math.max(gap, 3), zd = Math.min(30, d - 30); Object.assign(zoneTo, { w: zw, x: w / 2 - 1 - zw / 2, d: zd, z: d / 2 - 2 - zd / 2 }); zone.material.color.set(gap < 20 ? '#e8705f' : C.tape);
+      const zw = Math.max(gap, 3), zd = Math.min(30, d - 30); Object.assign(zoneTo, { w: zw, x: w / 2 - 1 - zw / 2, d: zd, z: d / 2 - 2 - zd / 2 }); zone.material.color.set(gap < 20 ? C.tape : C.white);
       slots.headset.visible = w >= 110; goal('headset', -w / 2 + 15, 3.4, Math.min(d / 2 - 16, back + 26));
       if (first) { Object.keys(target).forEach((n, i) => { slots[n].position.copy(target[n]); if (!calm.matches && i > 1) { drop[n] = 26 + i * 9; } }); zone.scale.set(zoneTo.w, zoneTo.d, 1); zone.position.set(zoneTo.x, 0.06, zoneTo.z); first = false; }
       wake();

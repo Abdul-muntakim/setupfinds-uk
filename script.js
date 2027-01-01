@@ -46,3 +46,20 @@ const currentPage = location.pathname.split('/').pop() || 'index.html';
 document.querySelectorAll('.site-header nav a').forEach(link => {
   if (link.getAttribute('href') === currentPage) link.setAttribute('aria-current', 'page');
 });
+
+// Homepage gear filter. Without JavaScript the pills are ordinary links to each category.
+const gearGrid = document.querySelector('.gear-grid');
+document.querySelector('.pills')?.addEventListener('click', event => {
+  const pill = event.target.closest('[data-filter]');
+  if (!pill || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  event.preventDefault();
+  const { filter: cat, label } = pill.dataset, all = cat === 'all';
+  document.querySelectorAll('.pills a').forEach(a => a === pill ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  all ? gearGrid.removeAttribute('data-show') : gearGrid.setAttribute('data-show', cat);
+  const shown = [...gearGrid.children].filter(item => { item.hidden = !all && item.dataset.cat !== cat; return !item.hidden; }).length;
+  const more = document.querySelector('#gear-more');
+  more.dataset.all ||= more.textContent;
+  more.textContent = all ? more.dataset.all : `Compare ${label}`;
+  more.href = pill.getAttribute('href');
+  document.querySelector('#gear-status').textContent = all ? 'Showing a selection of gear' : `Showing ${shown} ${label}`;
+});
