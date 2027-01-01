@@ -1,0 +1,22 @@
+{
+  "steelseries-apex-pro-tkl": {"asin": "B0DG365663", "note": "The link goes to the black Gen 3 version with a UK layout.", "photo": "steelseries", "shown": "White version with US keys shown.", "line": "You decide how far each key travels before it fires."},
+  "steelseries-arctis-nova-5": {"asin": "B0D1KBNWHF", "note": "The link goes to the standard Nova 5, which doesn’t work on Xbox.", "photo": "steelseries", "shown": "White version shown.", "line": "One wireless headset for PC, PS5, Switch and your phone."},
+  "steelseries-rival-3-wireless-gen-2": {"asin": "B0F5QF2JQQ", "note": "The link goes to the black Gen 2 version.", "photo": "steelseries", "about": "A plain six-button mouse that runs on one or two AAA batteries. Use one to keep it lighter.", "line": "2.4GHz for games, Bluetooth for everything else."},
+  "steelseries-arctis-nova-5p": {"asin": "B0D1KCF7L2", "note": "Check the listing says 5P. The 5X is the Xbox one.", "photo": "steelseries", "shown": "White version shown.", "line": "Made for PS5, with no cable across the room."},
+  "logitech-g515-lightspeed-tkl": {"asin": "B0D3HJ7T18", "note": "The link goes to the UK layout with tactile switches.", "photo": "g515", "line": "A slim wireless board that frees up mouse room."},
+  "logitech-g305-lightspeed": {"asin": "B07CGPZ3ZQ", "note": "The link goes to the black version.", "photo": "g305", "line": "Small, wireless and runs for months on one AA."},
+  "hyperx-alloy-origins-core": {"asin": "B0C748ZMQM", "note": "This listing has a US layout, so Enter is smaller and some symbols move."},
+  "keychron-c3-pro": {"asin": "B0FF9BPSDQ", "note": "The link goes to the UK layout with red switches."},
+  "razer-deathadder-v3-hyperspeed": {"asin": "B0D4RF55QK"},
+  "logitech-g502-lightspeed": {"asin": "B07QKC4WWD"},
+  "hyperx-cloud-iii": {"asin": "B0C3BSZ56D", "note": "The link goes to the wired version in black."},
+  "sony-inzone-h5": {"asin": "B0CJ3D6Q6C", "note": "The link goes to the white version."},
+  "logitech-g-pro-x-2-lightspeed": {"asin": "B07W6H7PY2", "note": "The link goes to the black version."},
+  "wd-black-sn850x-heatsink": {"asin": "B0B7CPSN2K", "note": "The link goes to the 1TB drive with a heatsink fitted."},
+  "oivo-dualsense-charging-station": {"asin": "B08S3FMVV7"},
+  "ugreen-hdmi-2-1-cable": {"asin": "B08TM8TW1R", "note": "The link goes to the 2m certified cable."},
+  "invision-monitor-arm": {"asin": "B09963RQ6Y", "note": "The link goes to the MX200, for 19 to 32 inch screens weighing 2 to 9kg."},
+  "quntis-monitor-light-bar": {"asin": "B0DNFN8GJQ", "note": "The link goes to the 45cm USB-C version."},
+  "under-desk-cable-management-tray": {"asin": "B0BVZ3TS7J", "note": "The link goes to a no-drill tray from Mokani."},
+  "large-extended-desk-mat": {"search": "extra large desk mat", "note": "Any plain mat around 90 × 40cm does this job, so the link shows several."}
+}

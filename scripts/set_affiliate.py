@@ -30,7 +30,7 @@ WORDING = {
                'Our Amazon links are ordinary links to Amazon UK, added so you can check the current price and seller. We are not currently in the Amazon Associates programme. If that changes, links will be labelled and this page will be updated.'),
     'link': ('Affiliate link.', 'Opens Amazon UK.'),
 }
-LINK = re.compile(r'<a\b[^>]*href="(https://www\.amazon\.co\.uk/s\?k=[^"&]+)(?:&amp;tag=[^"]*)?"[^>]*>')
+LINK = re.compile(r'<a\b[^>]*href="(https://www\.amazon\.co\.uk/(?:s\?k=[^"&]+|dp/[A-Z0-9]{10}))(?:(?:&amp;|\?)tag=[^"]*)?"[^>]*>')
 
 
 def main():
@@ -46,7 +46,7 @@ def main():
         def fix(match):
             nonlocal links
             links += 1
-            url = match.group(1) + (f'&amp;tag={tag}' if tag else '')
+            url = match.group(1) + ((f'&amp;tag={tag}' if '?' in match.group(1) else f'?tag={tag}') if tag else '')
             element = re.sub(r'href="[^"]*"', f'href="{url}"', match.group(0))
             return re.sub(r'rel="[^"]*"', f'rel="{"sponsored " if tag else ""}nofollow noopener"', element)
 

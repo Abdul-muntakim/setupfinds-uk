@@ -41,3 +41,16 @@ python3 scripts/check_site.py
 ```
 
 The static check validates local routes and anchors, affiliate-link attributes, page descriptions, canonical URLs, JSON-LD and the generated search index. Also inspect desktop and mobile layouts and exercise the menu, catalogue filter, setup tabs, search and analytics choice before deployment.
+
+## Products, photos and Amazon links
+
+`products.json` holds each product's Amazon ID, buying note and photo source. After changing it, run:
+
+```
+python3 scripts/apply_products.py
+python3 scripts/set_affiliate.py --off   # or your tracking ID
+python3 scripts/build_search.py
+python3 scripts/check_site.py
+```
+
+To add a photo, save `assets/photos/<product>.webp` (1200 × 800) and a transparent `assets/photos/cut/<product>.webp`, then set `photo` in `products.json`.

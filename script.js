@@ -63,3 +63,29 @@ document.querySelector('.pills')?.addEventListener('click', event => {
   more.href = pill.getAttribute('href');
   document.querySelector('#gear-status').textContent = all ? 'Showing a selection of gear' : `Showing ${shown} ${label}`;
 });
+
+// Homepage showcase: swipe, arrows or dots. Without JavaScript it is a sideways-scrolling list.
+const track = document.querySelector('.show-track');
+if (track) {
+  const slides = [...track.children], controls = document.querySelector('.show-nav'), dots = controls.querySelector('.show-dots');
+  let current = 0;
+  const go = i => track.scrollTo({ left: slides[(i + slides.length) % slides.length].offsetLeft, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  slides.forEach((slide, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', `Show ${slide.querySelector('h2').textContent}`);
+    dot.addEventListener('click', () => go(i));
+    dots.append(dot);
+  });
+  const mark = () => {
+    current = Math.round(track.scrollLeft / track.clientWidth);
+    [...dots.children].forEach((dot, i) => i === current ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current'));
+    slides.forEach((slide, i) => { slide.inert = i !== current; });
+  };
+  controls.addEventListener('click', event => { const button = event.target.closest('[data-step]'); if (button) go(current + Number(button.dataset.step)); });
+  track.addEventListener('keydown', event => { if (event.target === track && /^Arrow(Left|Right)$/.test(event.key)) { event.preventDefault(); go(current + (event.key === 'ArrowRight' ? 1 : -1)); } });
+  track.addEventListener('scroll', mark, { passive: true });
+  addEventListener('resize', mark);
+  controls.hidden = false;
+  mark();
+}
